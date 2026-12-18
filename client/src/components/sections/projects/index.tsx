@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { projectsData } from '../../../data/projects';
+import { useTranslation } from 'react-i18next';
+import { useProjects } from '../../../hooks/useContent';
 import type { SectionProps } from '../../../types/section';
 import { useSwipe } from '../../../hooks/useSwipe';
 import { SectionHeading } from '../../ui/SectionHeading';
@@ -12,7 +13,9 @@ const NAV_BUTTON_BASE =
   'absolute top-[150px] md:top-1/2 -translate-y-1/2 bg-white/60 md:bg-white/20 hover:bg-white/40 backdrop-blur-md text-stone-800 p-3 md:p-4 rounded-full transition-all duration-500 z-30 shadow-lg border border-white/50';
 
 export function Projects({ id, ref }: SectionProps) {
-  const { refs, state, actions } = useProjectCarousel(projectsData);
+  const { t } = useTranslation();
+  const projects = useProjects();
+  const { refs, state, actions } = useProjectCarousel(projects);
   const { videoRef, projectContainerRef } = refs;
 
   const swipeHandlers = useSwipe({
@@ -31,7 +34,7 @@ export function Projects({ id, ref }: SectionProps) {
       onMouseEnter={() => actions.setIsHovering(true)}
       onMouseLeave={() => actions.setIsHovering(false)}
     >
-      <SectionHeading>Projects</SectionHeading>
+      <SectionHeading>{t('projects.heading')}</SectionHeading>
 
       {/* 輪播主容器 */}
       <Card
@@ -43,9 +46,9 @@ export function Projects({ id, ref }: SectionProps) {
           className="w-full h-full flex transition-transform duration-700 ease-in-out"
           style={{ transform: `translateX(-${state.currentProjectIndex * 100}%)` }}
         >
-          {projectsData.map((project, index) => (
+          {projects.map((project, index) => (
             <div
-              key={index}
+              key={project.id}
               className="flex-shrink-0 w-full h-full flex flex-col md:flex-row"
             >
               {/* 媒體內容區 (影片/圖片) */}
@@ -70,7 +73,7 @@ export function Projects({ id, ref }: SectionProps) {
         {/* 導航按鈕：左 */}
         <button
           onClick={actions.goToPrev}
-          aria-label="Previous project"
+          aria-label={t('projects.previous')}
           className={`${NAV_BUTTON_BASE} left-2 md:left-4 ${navVisibility}`}
         >
           <ChevronLeft className="h-6 w-6" strokeWidth={2.5} />
@@ -79,7 +82,7 @@ export function Projects({ id, ref }: SectionProps) {
         {/* 導航按鈕：右 */}
         <button
           onClick={actions.goToNext}
-          aria-label="Next project"
+          aria-label={t('projects.next')}
           className={`${NAV_BUTTON_BASE} right-2 md:right-4 ${navVisibility}`}
         >
           <ChevronRight className="h-6 w-6" strokeWidth={2.5} />
@@ -87,9 +90,9 @@ export function Projects({ id, ref }: SectionProps) {
 
         {/* 底部分頁指示器 */}
         <div className="absolute bottom-4 md:bottom-8 left-1/2 -translate-x-1/2 flex space-x-2 md:space-x-4 z-30">
-          {projectsData.map((project, index) => (
+          {projects.map((project, index) => (
             <button
-              key={index}
+              key={project.id}
               onClick={() => actions.handleManualAction(index)}
               aria-label={project.title}
               className={`transition-all duration-500 rounded-full ${

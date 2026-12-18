@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { Mail, Phone } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { GithubIcon, LinkedinIcon } from '../../ui/BrandIcons';
 
 interface ContactIconsProps {
@@ -9,6 +10,8 @@ interface ContactIconsProps {
     github: string;
     linkedin: string;
   };
+  githubUsername: string;
+  linkedinName: string;
 }
 
 interface ContactLinkProps {
@@ -40,7 +43,9 @@ function ContactLink({ href, icon: Icon, tooltip, colorClass = 'hover:text-blue-
   );
 }
 
-export function ContactIcons({ contact }: ContactIconsProps) {
+export function ContactIcons({ contact, githubUsername, linkedinName }: ContactIconsProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="flex space-x-6 text-2xl text-stone-700 items-center">
       <ContactLink href={`mailto:${contact.email}`} icon={Mail} tooltip={contact.email} />
@@ -48,13 +53,13 @@ export function ContactIcons({ contact }: ContactIconsProps) {
       <ContactLink
         href={contact.github}
         icon={GithubIcon}
-        tooltip="GitHub / Shuan0402"
+        tooltip={t('home.contact.github', { username: githubUsername })}
         colorClass="hover:text-stone-900"
       />
       <ContactLink
         href={contact.linkedin}
         icon={LinkedinIcon}
-        tooltip="LinkedIn / 穎宣 何"
+        tooltip={t('home.contact.linkedin', { name: linkedinName })}
         colorClass="hover:text-[#0077b5]"
       />
     </div>

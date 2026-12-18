@@ -35,8 +35,8 @@ export function ExperienceList({ items }: ExperienceListProps) {
       style={{ maskImage: LIST_FADE_MASK, WebkitMaskImage: LIST_FADE_MASK }}
     >
       <div className="grid gap-4 py-4 md:py-8">
-        {items.map((item, idx) => (
-          <ExperienceCard key={idx} item={item} />
+        {items.map((item) => (
+          <ExperienceCard key={item.id} item={item} />
         ))}
       </div>
     </div>

@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { SectionId } from '../../types/section';
 
 interface NavbarProps {
-  tabs: readonly string[];
-  activeTab: string;
-  onTabClick: (tab: string) => void;
+  tabs: readonly SectionId[];
+  activeTab: SectionId;
+  onTabClick: (tab: SectionId) => void;
 }
 
 export function Navbar({ tabs, activeTab, onTabClick }: NavbarProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleTabClick = (tab: string) => {
+  const handleTabClick = (tab: SectionId) => {
     onTabClick(tab);
     setIsOpen(false); // 點擊後自動關閉手機版選單
   };
@@ -19,7 +22,7 @@ export function Navbar({ tabs, activeTab, onTabClick }: NavbarProps) {
     <nav className="relative bg-stone-100 border-b border-stone-200 z-50">
       <div className="px-6 py-4 flex justify-between items-center">
         {/* 手機版：Logo 或名稱 */}
-        <span className="font-bold text-stone-800 md:hidden">SHUAN</span>
+        <span className="font-bold text-stone-800 md:hidden">{t('nav.brand')}</span>
 
         {/* 電腦版選單 (md 以上顯示) */}
         <div className="hidden md:flex flex-1 justify-around">
@@ -30,7 +33,7 @@ export function Navbar({ tabs, activeTab, onTabClick }: NavbarProps) {
               className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300
                 ${activeTab === tab ? 'text-blue-600' : 'text-stone-400 hover:text-stone-600'}`}
             >
-              {tab}
+              {t(`nav.${tab}`)}
               {activeTab === tab && (
                 <div className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transition-all duration-300" />
               )}
@@ -42,7 +45,7 @@ export function Navbar({ tabs, activeTab, onTabClick }: NavbarProps) {
         <button 
           className="md:hidden text-stone-600"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-label={isOpen ? t('nav.closeMenu') : t('nav.openMenu')}
           aria-expanded={isOpen}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -62,7 +65,7 @@ export function Navbar({ tabs, activeTab, onTabClick }: NavbarProps) {
               className={`text-left px-4 py-3 rounded-xl transition-colors
                 ${activeTab === tab ? 'bg-blue-100 text-blue-600' : 'text-stone-500 hover:bg-stone-200'}`}
             >
-              {tab}
+              {t(`nav.${tab}`)}
             </button>
           ))}
         </div>

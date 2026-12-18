@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { GithubIcon } from '../../ui/BrandIcons';
 import type { ProjectItem } from '../../../data/projects';
 
@@ -56,6 +57,8 @@ function TagList({ title, items, itemClassName }: TagListProps) {
 }
 
 export function ProjectInfo({ project }: ProjectInfoProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="w-full md:w-1/2 h-auto md:h-full p-6 md:p-12 flex flex-col overflow-y-visible md:overflow-y-auto bg-white/60 md:bg-white/40">
 
@@ -77,12 +80,12 @@ export function ProjectInfo({ project }: ProjectInfoProps) {
       {/* 技術棧與標籤區 */}
       <div className="grid grid-cols-1 gap-6 mt-6 md:mt-8">
         <TagList
-          title="Technologies"
+          title={t('projects.technologies')}
           items={project.technologies}
           itemClassName="bg-blue-50 text-blue-600 border-blue-100"
         />
         <TagList
-          title="Tags"
+          title={t('projects.tags')}
           items={project.tags}
           itemClassName="bg-stone-100 text-stone-500 border-stone-200"
         />
@@ -90,8 +93,8 @@ export function ProjectInfo({ project }: ProjectInfoProps) {
 
       {/* 外部連結按鈕區 */}
       <div className="flex items-center gap-6 md:gap-8 pt-8 md:pt-8 mt-6 md:mt-auto pb-8 md:pb-0">
-        {project.liveLink && <ProjectLink href={project.liveLink} label="Website" icon={ExternalLink} />}
-        {project.githubLink && <ProjectLink href={project.githubLink} label="Github" icon={GithubIcon} />}
+        {project.liveLink && <ProjectLink href={project.liveLink} label={t('projects.website')} icon={ExternalLink} />}
+        {project.githubLink && <ProjectLink href={project.githubLink} label={t('projects.github')} icon={GithubIcon} />}
       </div>
     </div>
   );

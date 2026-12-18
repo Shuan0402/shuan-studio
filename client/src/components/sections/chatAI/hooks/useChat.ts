@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { sendChatMessage } from '../../../../api/chat';
 
 export interface Message {
@@ -7,6 +8,7 @@ export interface Message {
 }
 
 export const useChat = () => {
+  const { t } = useTranslation();
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -32,11 +34,11 @@ export const useChat = () => {
       const reply = await sendChatMessage(userMsg);
       setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
     } catch {
-      setMessages(prev => [...prev, { role: 'assistant', content: '抱歉，我現在遇到一點問題。' }]);
+      setMessages(prev => [...prev, { role: 'assistant', content: t('chat.error') }]);
     } finally {
       setIsLoading(false);
     }
-  }, [input, isLoading]);
+  }, [input, isLoading, t]);
 
   return {
     input,

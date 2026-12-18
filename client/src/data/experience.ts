@@ -1,54 +1,96 @@
-export interface ExperienceItem {
-  title: string;
+import type { Language } from '../i18n/config';
+import { experienceZhTW } from './locales/zh-TW/experience';
+
+/** Stable category ids. Display labels live in the i18n dictionary under `experience.categories`. */
+export type ExperienceCategoryId = 'work' | 'research' | 'awards' | 'activities';
+
+export type ExperienceItemId =
+  // work
+  | 'nthu-se-ta' | 'cyber-girl-expo' | 'qnap-intern' | 'ntut-cnc' | 'hitcon-cycraft' | 'mingguang-tutor'
+  // research
+  | 'nstc-research-assistant' | 'ieaaie-2025-paper' | 'nstc-undergrad-project' | 'ntut-capstone-award'
+  // awards
+  | 'ais3-hackathon' | 'picoctf-2025' | 'hackfinity-2025' | 'cyber-girl-ctf' | 'cpe-2023'
+  // activities
+  | 'ais3-summer-school' | 'ntut-eecs-association' | 'ntut-programming-club' | 'gdsc-ntut' | 'sitcon-2022' | 'ntut-share-python';
+
+/** Language-independent experience fields. Order here is display order. */
+interface ExperienceItemBase {
+  id: ExperienceItemId;
   period: string;
+}
+
+interface ExperienceGroupBase {
+  category: ExperienceCategoryId;
+  items: ExperienceItemBase[];
+}
+
+/** Experience text that is written separately for each language. */
+export interface ExperienceText {
+  title: string;
   desc: string;
 }
 
+export type ExperienceItem = ExperienceItemBase & ExperienceText;
+
 export interface ExperienceGroup {
-  category: string;
+  category: ExperienceCategoryId;
   items: ExperienceItem[];
 }
 
-export const experienceData: ExperienceGroup[] = [
-    {
-      category: "工作經驗",
-      items: [
-        { title: "清大 軟體工程 助教", period: "2026.02 - now", desc: "協助指導大學部軟工相關知識。" },
-        { title: "教育科技展 資安女婕思 工讀生", period: "2025.11", desc: "資安展場支援。" },
-        { title: "QNAP 自動化測試實習生", period: "2025.01 - 2025.06", desc: "開發自動化測試腳本。" },
-        { title: "北科 計網中心 電腦教室業務", period: "2023.01 - 2025.01", desc: "行政與設備維護。" },
-        { title: "HITCON 奧義智慧科技 工讀生", period: "2022", desc: "資安桌遊推廣。" },
-        { title: "明光義塾 一對一補習班 數理科輔導講師", period: "2022.07 - 2023.01", desc: "教學與學員狀況追蹤。" },
-      ]
-    },
-    {
-      category: "學術研究",
-      items: [
-        { title: "國科會計畫 研究助理", period: "2025.09 - 2026.01", desc: "軟體安全在軟體工程教育中之應用與實踐。" },
-        { title: "IEA/AIE 2025 國際會議論文", period: "2025", desc: "RANsomCheck: A CNN-Transformer Model for Malware Detection Based on API Call Sequences。" },
-        { title: "國科會 大專生研究計畫", period: "2025", desc: "計畫編號：113-2813-C-027-054-E。" },
-        { title: "北科 資工系專題競賽 佳作", period: "2025", desc: "基於 API 呼叫序列的深度學習模型用於勒索病毒偵測。" },
-      ]
-    },
-    {
-      category: "競賽證照",
-      items: [
-        { title: "AIS3 Hackathon 入圍決賽", period: "2026", desc: "FB Scam Hunter 臉書詐騙廣告即時標記工具。" },
-        { title: "picoCTF 2025", period: "2025", desc: "global rank: 9.24%。" },
-        { title: "Hackfinity Battle 2025", period: "2025", desc: "global rank: 10.96%。" },
-        { title: "資安女婕思 資安闖天關 優勝", period: "2025", desc: "全國資安攻防競賽獲獎。" },
-        { title: "CPE 程式能力檢定 (4題)", period: "2023", desc: "PR 91 (Top 9.4%)。" },
-      ]
-    },
-    {
-      category: "社團活動",
-      items: [
-        { title: "ais3 暑期資安課程", period: "2023", desc: "精進資安領域知識。" },
-        { title: "北科 電資學士班班學會 會長", period: "2022.09 - 2023.09", desc: "領導學會並籌辦大型活動。" },
-        { title: "北科 程式研究社 社員", period: "2022.09 - 2024.09", desc: "學習程式開發並進行技術交流。" },
-        { title: "GDSC NTUT 成員", period: "2022.09 - 2023.09", desc: "技術交流與籌辦活動。" },
-        { title: "SITCON 學生計算機年會 工作人員", period: "2022", desc: "協助展場布置。" },
-        { title: "北科 學 share 社 Python 講師", period: "2021.09 - 2022.01", desc: "社團教學與推廣。" },
-      ]
-    }
+const experienceBase: ExperienceGroupBase[] = [
+  {
+    category: 'work',
+    items: [
+      { id: 'nthu-se-ta', period: '2026.02 - now' },
+      { id: 'cyber-girl-expo', period: '2025.11' },
+      { id: 'qnap-intern', period: '2025.01 - 2025.06' },
+      { id: 'ntut-cnc', period: '2023.01 - 2025.01' },
+      { id: 'hitcon-cycraft', period: '2022' },
+      { id: 'mingguang-tutor', period: '2022.07 - 2023.01' },
+    ],
+  },
+  {
+    category: 'research',
+    items: [
+      { id: 'nstc-research-assistant', period: '2025.09 - 2026.01' },
+      { id: 'ieaaie-2025-paper', period: '2025' },
+      { id: 'nstc-undergrad-project', period: '2025' },
+      { id: 'ntut-capstone-award', period: '2025' },
+    ],
+  },
+  {
+    category: 'awards',
+    items: [
+      { id: 'ais3-hackathon', period: '2026' },
+      { id: 'picoctf-2025', period: '2025' },
+      { id: 'hackfinity-2025', period: '2025' },
+      { id: 'cyber-girl-ctf', period: '2025' },
+      { id: 'cpe-2023', period: '2023' },
+    ],
+  },
+  {
+    category: 'activities',
+    items: [
+      { id: 'ais3-summer-school', period: '2023' },
+      { id: 'ntut-eecs-association', period: '2022.09 - 2023.09' },
+      { id: 'ntut-programming-club', period: '2022.09 - 2024.09' },
+      { id: 'gdsc-ntut', period: '2022.09 - 2023.09' },
+      { id: 'sitcon-2022', period: '2022' },
+      { id: 'ntut-share-python', period: '2021.09 - 2022.01' },
+    ],
+  },
 ];
+
+// Record<ExperienceItemId, ...> makes TypeScript require text for every item in every language.
+const experienceTexts: Record<Language, Record<ExperienceItemId, ExperienceText>> = {
+  'zh-TW': experienceZhTW,
+};
+
+export function getExperience(lang: Language): ExperienceGroup[] {
+  const texts = experienceTexts[lang];
+  return experienceBase.map((group) => ({
+    category: group.category,
+    items: group.items.map((item) => ({ ...item, ...texts[item.id] })),
+  }));
+}

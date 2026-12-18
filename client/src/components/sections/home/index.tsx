@@ -1,4 +1,5 @@
-import { profileData } from '../../../data/profile';
+import { useTranslation } from 'react-i18next';
+import { useProfile } from '../../../hooks/useContent';
 import type { SectionProps } from '../../../types/section';
 import { assetUrl } from '../../../utils/assetUrl';
 import { ProfileCard } from './ProfileCard';
@@ -6,6 +7,9 @@ import { ContactIcons } from './ContactIcons';
 import { SkillTags } from './SkillTags';
 
 export function Home({ id, ref }: SectionProps) {
+  const { t } = useTranslation();
+  const profile = useProfile();
+
   return (
     <section
       id={id}
@@ -17,9 +21,10 @@ export function Home({ id, ref }: SectionProps) {
         {/* 左側：個人卡片 */}
         <div className="w-full md:w-auto flex justify-center">
           <ProfileCard
-            name={profileData.name}
-            nameEn={profileData.nameEn}
-            imagePath={assetUrl(profileData.photo)}
+            name={profile.name}
+            altName={profile.altName}
+            imagePath={assetUrl(profile.photo)}
+            imageAlt={t('home.photoAlt')}
           />
         </div>
 
@@ -27,15 +32,15 @@ export function Home({ id, ref }: SectionProps) {
         <div className="flex-1 space-y-6 text-center md:text-left">
           <div className="space-y-4">
             <h2 className="text-stone-800 text-3xl md:text-5xl font-black tracking-tighter">
-              About Me
+              {t('home.aboutMe')}
             </h2>
 
             <p className="text-blue-600 text-xl md:text-2xl font-extrabold tracking-tight leading-snug">
-              {profileData.title}
+              {profile.title}
             </p>
 
             <div className="max-w-2xl mx-auto md:mx-0 text-stone-500 leading-relaxed font-medium text-base md:text-lg space-y-2">
-              {profileData.education.map((edu, i) => (
+              {profile.education.map((edu, i) => (
                 <p key={i} className="flex flex-col sm:block">
                   <span className="text-stone-400 text-xs md:text-sm uppercase tracking-widest block md:inline md:mr-2">
                     {edu.status}
@@ -46,19 +51,23 @@ export function Home({ id, ref }: SectionProps) {
                 </p>
               ))}
               <p className="pt-2 text-stone-600">
-                {profileData.bio}
+                {profile.bio}
               </p>
             </div>
           </div>
 
           {/* 聯絡資訊圖標 */}
           <div className="flex justify-center md:justify-start">
-            <ContactIcons contact={profileData.contact} />
+            <ContactIcons
+              contact={profile.contact}
+              githubUsername={profile.githubUsername}
+              linkedinName={profile.linkedinName}
+            />
           </div>
 
           {/* 技能標籤區 */}
           <div className="flex justify-center md:justify-start">
-            <SkillTags skills={profileData.skills} />
+            <SkillTags skills={profile.skills} />
           </div>
         </div>
       </div>

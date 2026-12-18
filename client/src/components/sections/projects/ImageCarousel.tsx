@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { assetUrl } from '../../../utils/assetUrl';
 
 interface ImageCarouselProps {
@@ -9,6 +10,7 @@ interface ImageCarouselProps {
 }
 
 export function ImageCarousel({ images, title, isActive, onComplete }: ImageCarouselProps) {
+  const { t } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // Keep the latest onComplete without restarting the interval when it changes.
@@ -43,7 +45,7 @@ export function ImageCarousel({ images, title, isActive, onComplete }: ImageCaro
         <img
           key={index}
           src={assetUrl(img)}
-          alt={`${title} - ${index}`}
+          alt={t('projects.imageAlt', { title, index })}
           className={`absolute transition-opacity duration-1000 ease-in-out max-w-full max-h-full object-contain ${
             index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
           }`}

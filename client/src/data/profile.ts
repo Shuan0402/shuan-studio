@@ -1,22 +1,44 @@
-export const profileData = {
-  name: "何穎宣",
-  nameEn: "Ho Ying-Hsuan",
-  photo: "Shuan.jpg",
-  title: "Software Engineer Intern Candidate",
-  education: [
-    { school: "國立台北科技大學", department: "電資學士班 資訊工程組", status: "大學畢業" },
-    { school: "國立清華大學", department: "資訊安全研究所", status: "目前就讀" }
-  ],
-  bio: "致力於 AI 應用與軟體開發。",
+import type { Language } from '../i18n/config';
+import { profileZhTW } from './locales/zh-TW/profile';
+
+/** Language-independent profile fields. */
+export const profileBase = {
+  photo: 'Shuan.jpg',
+  githubUsername: 'Shuan0402',
   contact: {
-    email: "shuan114164510@gapp.nthu.edu.tw",
-    phone: "0905068174",
-    github: "https://github.com/Shuan0402",
-    linkedin: "https://www.linkedin.com/in/穎宣-何-4a2844356/"
+    email: 'shuan114164510@gapp.nthu.edu.tw',
+    phone: '0905068174',
+    github: 'https://github.com/Shuan0402',
+    linkedin: 'https://www.linkedin.com/in/穎宣-何-4a2844356/',
   },
-  skills: [
-    'Python', 'C++', 'JavaScript', 'React/Vue', 
-    'Node.js/Flask', '自動化測試 (CI/CD)', 
-    'AI/LLM 應用', '軟體品質管理', 'Git 版本控制'
-  ]
 };
+
+export interface EducationEntry {
+  school: string;
+  department: string;
+  status: string;
+}
+
+/** Profile text that is written separately for each language. */
+export interface ProfileText {
+  /** Name shown first, in this language. */
+  name: string;
+  /** Name shown in parentheses after `name`. */
+  altName: string;
+  /** Name in the LinkedIn tooltip. */
+  linkedinName: string;
+  title: string;
+  education: EducationEntry[];
+  bio: string;
+  skills: string[];
+}
+
+export type Profile = typeof profileBase & ProfileText;
+
+const profileTexts: Record<Language, ProfileText> = {
+  'zh-TW': profileZhTW,
+};
+
+export function getProfile(lang: Language): Profile {
+  return { ...profileBase, ...profileTexts[lang] };
+}

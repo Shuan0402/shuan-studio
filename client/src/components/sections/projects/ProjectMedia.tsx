@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { MouseEvent, RefObject } from 'react';
 import { Play, Volume2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { ImageCarousel } from './ImageCarousel';
 import { assetUrl } from '../../../utils/assetUrl';
 import type { ProjectItem } from '../../../data/projects';
@@ -28,6 +29,7 @@ export function ProjectMedia({
   videoRef,
   onTogglePlay
 }: ProjectMediaProps) {
+  const { t } = useTranslation();
   
   useEffect(() => {
     if (isActive && videoRef?.current) {
@@ -66,7 +68,7 @@ export function ProjectMedia({
                 step="0.05"
                 value={volume}
                 onChange={(e) => setVolume(parseFloat(e.target.value))}
-                aria-label="Volume"
+                aria-label={t('projects.volume')}
                 onMouseDown={(e) => e.stopPropagation()}
                 className="w-20 md:w-24 h-1 mx-2 md:mx-3 bg-white/30 rounded-lg appearance-none cursor-pointer accent-white"
               />

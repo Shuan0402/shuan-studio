@@ -34,8 +34,10 @@ shuan-studio/
 │       │   ├── layout/       # Navbar
 │       │   ├── sections/     # One folder per page section (home, experience, projects, chatAI)
 │       │   └── ui/           # Shared building blocks (Card, SectionHeading, brand icons)
-│       ├── data/             # Profile, experience, and project content shown on the site
-│       ├── hooks/            # Shared React hooks
+│       ├── data/             # Site content: language-independent fields + getX(lang) helpers
+│       │   └── locales/      # Per-language content text (zh-TW/...), keyed by stable ids
+│       ├── hooks/            # Shared React hooks (incl. useProfile/useExperience/useProjects)
+│       ├── i18n/             # react-i18next setup, supported languages, UI string dictionaries
 │       ├── types/            # Shared TypeScript types
 │       └── utils/            # Small helpers (e.g. assetUrl for files in public/)
 ├── server/                   # FastAPI backend for the chat

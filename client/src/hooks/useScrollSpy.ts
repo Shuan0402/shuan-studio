@@ -2,8 +2,8 @@ import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 
 type SectionRefCallback = (el: HTMLElement | null) => void;
 
-export function useScrollSpy(tabs: readonly string[]) {
-  const [activeTab, setActiveTab] = useState(tabs[0]);
+export function useScrollSpy<T extends string>(tabs: readonly T[]) {
+  const [activeTab, setActiveTab] = useState<T>(tabs[0]);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const sectionElementsRef = useRef<Record<string, HTMLElement | null>>({});
 
@@ -23,11 +23,11 @@ export function useScrollSpy(tabs: readonly string[]) {
   );
 
   const registerSection = useCallback(
-    (tab: string): SectionRefCallback => sectionRefCallbacks[tab],
+    (tab: T): SectionRefCallback => sectionRefCallbacks[tab],
     [sectionRefCallbacks],
   );
 
-  const scrollToSection = (tab: string) => {
+  const scrollToSection = (tab: T) => {
     const target = sectionElementsRef.current[tab];
     const container = scrollContainerRef.current;
     if (target && container) {
@@ -43,7 +43,7 @@ export function useScrollSpy(tabs: readonly string[]) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveTab(entry.target.id);
+          if (entry.isIntersecting) setActiveTab(entry.target.id as T);
         });
       },
       { root: container, rootMargin: '-150px 0px -70% 0px' },

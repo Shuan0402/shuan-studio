@@ -4,11 +4,10 @@ import { Home } from './components/sections/home';
 import { Experience } from './components/sections/experience';
 import { Projects } from './components/sections/projects';
 import { ChatAI } from './components/sections/chatAI';
-
-const TABS = ['Home', 'Experience', 'Projects', 'ChatAI'] as const;
+import { SECTION_IDS } from './types/section';
 
 export function App() {
-  const { activeTab, scrollContainerRef, registerSection, scrollToSection } = useScrollSpy(TABS);
+  const { activeTab, scrollContainerRef, registerSection, scrollToSection } = useScrollSpy(SECTION_IDS);
 
   return (
     // 修改處：手機版佔滿全螢幕 (p-0)，電腦版才顯示背景邊距 (md:p-4)
@@ -17,13 +16,13 @@ export function App() {
       {/* 修改處：手機版拿掉圓角 (rounded-none)，電腦版保留圓角 (md:rounded-3xl) */}
       <div className="w-full max-w-[1440px] h-full md:h-[95vh] bg-stone-100 md:rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.06)] overflow-hidden flex flex-col">
         
-        <Navbar tabs={TABS} activeTab={activeTab} onTabClick={scrollToSection} />
+        <Navbar tabs={SECTION_IDS} activeTab={activeTab} onTabClick={scrollToSection} />
 
         <main ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden relative scroll-smooth">
-          <Home id="Home" ref={registerSection('Home')} />
-          <Experience id="Experience" ref={registerSection('Experience')} />
-          <Projects id="Projects" ref={registerSection('Projects')} />
-          <ChatAI id="ChatAI" ref={registerSection('ChatAI')} />
+          <Home id="home" ref={registerSection('home')} />
+          <Experience id="experience" ref={registerSection('experience')} />
+          <Projects id="projects" ref={registerSection('projects')} />
+          <ChatAI id="chat" ref={registerSection('chat')} />
         </main>
         
       </div>

@@ -24,6 +24,6 @@ export const sendChatMessage = async (message: string): Promise<string> => {
     return data.content;
   } catch (error) {
     console.error('API Error:', error);
-    throw new Error('無法連線至 AI 服務');
+    throw new Error('Failed to reach the AI service', { cause: error });
   }
 };
