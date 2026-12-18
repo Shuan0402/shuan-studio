@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { sendChatMessage } from '../../../../api/chat';
+import { useLanguage } from '../../../../i18n/useLanguage';
 
 export interface Message {
   role: 'user' | 'assistant';
@@ -9,6 +10,7 @@ export interface Message {
 
 export const useChat = () => {
   const { t } = useTranslation();
+  const language = useLanguage();
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -31,14 +33,14 @@ export const useChat = () => {
     setIsLoading(true);
 
     try {
-      const reply = await sendChatMessage(userMsg);
+      const reply = await sendChatMessage(userMsg, language);
       setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
     } catch {
       setMessages(prev => [...prev, { role: 'assistant', content: t('chat.error') }]);
     } finally {
       setIsLoading(false);
     }
-  }, [input, isLoading, t]);
+  }, [input, isLoading, t, language]);
 
   return {
     input,

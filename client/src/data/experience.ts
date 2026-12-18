@@ -1,5 +1,6 @@
 import type { Language } from '../i18n/config';
 import { experienceZhTW } from './locales/zh-TW/experience';
+import { experienceEn } from './locales/en/experience';
 
 /** Stable category ids. Display labels live in the i18n dictionary under `experience.categories`. */
 export type ExperienceCategoryId = 'work' | 'research' | 'awards' | 'activities';
@@ -85,6 +86,7 @@ const experienceBase: ExperienceGroupBase[] = [
 // Record<ExperienceItemId, ...> makes TypeScript require text for every item in every language.
 const experienceTexts: Record<Language, Record<ExperienceItemId, ExperienceText>> = {
   'zh-TW': experienceZhTW,
+  en: experienceEn,
 };
 
 export function getExperience(lang: Language): ExperienceGroup[] {

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { SectionId } from '../../types/section';
+import { LanguageToggle } from '../ui/LanguageToggle';
 
 interface NavbarProps {
   tabs: readonly SectionId[];
@@ -41,15 +42,20 @@ export function Navbar({ tabs, activeTab, onTabClick }: NavbarProps) {
           ))}
         </div>
 
-        {/* 手機版：漢堡按鈕 (md 以下顯示) */}
-        <button 
-          className="md:hidden text-stone-600"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? t('nav.closeMenu') : t('nav.openMenu')}
-          aria-expanded={isOpen}
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-3">
+          {/* 語言切換 (所有尺寸顯示) */}
+          <LanguageToggle />
+
+          {/* 手機版：漢堡按鈕 (md 以下顯示) */}
+          <button
+            className="md:hidden text-stone-600"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* 手機版：下拉選單選單 */}

@@ -12,6 +12,7 @@ export const zhTW = {
     chat: 'ChatAI',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
+    switchLanguage: 'Switch language',
   },
   home: {
     aboutMe: 'About Me',

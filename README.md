@@ -12,7 +12,22 @@ my background using retrieval-augmented generation (RAG).
 - **Experience**: work, research, competitions, and activities, grouped by category
 - **Projects**: auto-playing carousel with image slideshows and demo videos (swipe on mobile)
 - **Chat AI**: ask questions about me; answers come from a Pinecone Assistant
-  grounded in the documents under [`data/`](data/)
+  grounded in the documents under [`data/`](data/), in the visitor's language
+- **Bilingual**: Traditional Chinese (default) and English, switchable from the navbar
+
+## Languages
+
+The language is chosen in this order: the `?lang=` URL parameter (`?lang=en` or `?lang=zh-TW`),
+then the visitor's saved choice from the navbar toggle, then the browser language
+(any Chinese variant → `zh-TW`, any English variant → `en`), and finally `zh-TW`.
+
+To edit text:
+
+- UI labels: `client/src/i18n/locales/{zh-TW,en}.ts`
+- Profile, experience, and project text: `client/src/data/locales/{zh-TW,en}/`
+- Links, images, technologies, and dates: `client/src/data/{profile,experience,projects}.ts`
+
+TypeScript fails the build if a language is missing a key or a project/experience entry.
 
 ## Tech stack
 
@@ -87,7 +102,7 @@ python main.py     # http://127.0.0.1:8000
 | Endpoint | Description |
 | --- | --- |
 | `GET /` | Health check |
-| `POST /api/chat` | Body `{ "message": "..." }`, returns `{ "content": "..." }` |
+| `POST /api/chat` | Body `{ "message": "...", "locale": "zh-TW" \| "en" }` (`locale` optional, default `zh-TW`), returns `{ "content": "..." }` |
 
 ## Scripts (in `client/`)
 

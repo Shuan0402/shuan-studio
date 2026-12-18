@@ -1,5 +1,6 @@
 import type { Language } from '../i18n/config';
 import { profileZhTW } from './locales/zh-TW/profile';
+import { profileEn } from './locales/en/profile';
 
 /** Language-independent profile fields. */
 export const profileBase = {
@@ -37,6 +38,7 @@ export type Profile = typeof profileBase & ProfileText;
 
 const profileTexts: Record<Language, ProfileText> = {
   'zh-TW': profileZhTW,
+  en: profileEn,
 };
 
 export function getProfile(lang: Language): Profile {

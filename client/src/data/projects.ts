@@ -1,5 +1,6 @@
 import type { Language } from '../i18n/config';
 import { projectsZhTW } from './locales/zh-TW/projects';
+import { projectsEn } from './locales/en/projects';
 
 export type ProjectId =
   | 'ransomcheck'
@@ -137,6 +138,7 @@ const projectsBase: ProjectBase[] = [
 // Record<ProjectId, ...> makes TypeScript require text for every project in every language.
 const projectTexts: Record<Language, Record<ProjectId, ProjectText>> = {
   'zh-TW': projectsZhTW,
+  en: projectsEn,
 };
 
 export function getProjects(lang: Language): ProjectItem[] {
