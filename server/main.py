@@ -1,4 +1,5 @@
 # server/main.py
+import logging
 import os
 import uvicorn
 from fastapi import FastAPI
@@ -11,6 +12,7 @@ env_path = Path(__file__).parent / ".env"
 if os.path.exists(env_path):
     load_dotenv(dotenv_path=env_path)
 
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
 app = FastAPI()
 

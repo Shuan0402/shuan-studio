@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import type { TouchEvent } from 'react';
 
 interface SwipeHandlers {
   onSwipeLeft: () => void;
@@ -9,12 +10,12 @@ interface SwipeHandlers {
 export const useSwipe = ({ onSwipeLeft, onSwipeRight, threshold = 50 }: SwipeHandlers) => {
   const touchRef = useRef<{ startX: number; endX: number }>({ startX: 0, endX: 0 });
 
-  const onTouchStart = (e: React.TouchEvent) => {
+  const onTouchStart = (e: TouchEvent) => {
     touchRef.current.startX = e.targetTouches[0].clientX;
     touchRef.current.endX = e.targetTouches[0].clientX;
   };
 
-  const onTouchMove = (e: React.TouchEvent) => {
+  const onTouchMove = (e: TouchEvent) => {
     touchRef.current.endX = e.targetTouches[0].clientX;
   };
 

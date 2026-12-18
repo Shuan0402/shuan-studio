@@ -9,7 +9,7 @@ export interface ExperienceGroup {
   items: ExperienceItem[];
 }
 
-export const experienceData = [
+export const experienceData: ExperienceGroup[] = [
     {
       category: "工作經驗",
       items: [

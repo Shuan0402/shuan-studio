@@ -1,5 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import ReactMarkdown from 'react-markdown'; // 引入 Markdown 渲染組件
+import { useEffect, useRef } from 'react';
+import ReactMarkdown from 'react-markdown';
+import { MessageSquareMore } from 'lucide-react';
 import type { Message } from './hooks/useChat';
 
 interface ChatMessagesProps {
@@ -7,7 +8,7 @@ interface ChatMessagesProps {
   isLoading: boolean;
 }
 
-const ChatMessages: React.FC<ChatMessagesProps> = ({ messages, isLoading }) => {
+export function ChatMessages({ messages, isLoading }: ChatMessagesProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,9 +25,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages, isLoading }) => {
       <div className="flex-1 flex flex-col items-center justify-center text-center p-6">
         <div className="max-w-md space-y-4 md:space-y-6 opacity-50">
           <div className="w-16 h-16 md:w-20 md:h-20 bg-stone-50 rounded-[2rem] md:rounded-[2.5rem] flex items-center justify-center mx-auto mb-4 md:mb-6 border border-stone-100 shadow-inner">
-            <svg className="w-8 h-8 md:w-10 md:h-10 text-stone-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
+            <MessageSquareMore className="w-8 h-8 md:w-10 md:h-10 text-stone-300" strokeWidth={1.5} />
           </div>
           <h4 className="text-stone-700 font-black text-xl md:text-2xl tracking-tight">Digital Soul System</h4>
           <p className="text-stone-400 text-xs md:text-sm leading-relaxed font-medium px-4">
@@ -75,6 +74,4 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages, isLoading }) => {
       </div>
     </div>
   );
-};
-
-export default ChatMessages;
+}

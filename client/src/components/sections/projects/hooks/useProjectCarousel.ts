@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import type { MouseEvent } from 'react';
 import type { ProjectItem } from '../../../../data/projects';
 
 export const useProjectCarousel = (projectsData: ProjectItem[]) => {
@@ -66,7 +67,7 @@ export const useProjectCarousel = (projectsData: ProjectItem[]) => {
     handleManualAction((currentProjectIndex - 1 + projectsData.length) % projectsData.length);
   }, [currentProjectIndex, handleManualAction, projectsData.length]);
 
-  const togglePlay = useCallback((e: React.MouseEvent) => {
+  const togglePlay = useCallback((e: MouseEvent) => {
     e.stopPropagation();
     if (videoRef.current) {
       if (videoRef.current.paused) {

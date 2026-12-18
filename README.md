@@ -32,9 +32,12 @@ shuan-studio/
 │       ├── api/              # Backend API calls
 │       ├── components/
 │       │   ├── layout/       # Navbar
-│       │   └── sections/     # One folder per page section (home, experience, projects, chatAI)
+│       │   ├── sections/     # One folder per page section (home, experience, projects, chatAI)
+│       │   └── ui/           # Shared building blocks (Card, SectionHeading, brand icons)
 │       ├── data/             # Profile, experience, and project content shown on the site
-│       └── hooks/            # Shared React hooks
+│       ├── hooks/            # Shared React hooks
+│       ├── types/            # Shared TypeScript types
+│       └── utils/            # Small helpers (e.g. assetUrl for files in public/)
 ├── server/                   # FastAPI backend for the chat
 │   ├── routes/               # API routes
 │   └── services/             # Pinecone Assistant integration

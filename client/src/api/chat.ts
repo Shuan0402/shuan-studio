@@ -1,5 +1,8 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
+/** Keep in sync with MAX_MESSAGE_LENGTH in server/routes/chat.py */
+export const MAX_MESSAGE_LENGTH = 1000;
+
 interface ChatResponse {
   content: string;
 }

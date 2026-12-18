@@ -1,4 +1,3 @@
-import React from 'react';
 
 interface ProfileCardProps {
   name: string;
@@ -6,7 +5,7 @@ interface ProfileCardProps {
   imagePath: string;
 }
 
-const ProfileCard: React.FC<ProfileCardProps> = ({ name, nameEn, imagePath }) => {
+export function ProfileCard({ name, nameEn, imagePath }: ProfileCardProps) {
   return (
     <div className="flex flex-col items-center flex-none w-1/3 min-w-[300px]">
       <div className="relative group">
@@ -26,6 +25,4 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ name, nameEn, imagePath }) =>
       </div>
     </div>
   );
-};
-
-export default ProfileCard;
+}

@@ -1,10 +1,9 @@
-import React from 'react';
 
 interface SkillTagsProps {
   skills: string[];
 }
 
-const SkillTags: React.FC<SkillTagsProps> = ({ skills }) => {
+export function SkillTags({ skills }: SkillTagsProps) {
   return (
     <div className="w-full pt-4">
       <div className="flex flex-wrap gap-3">
@@ -19,6 +18,4 @@ const SkillTags: React.FC<SkillTagsProps> = ({ skills }) => {
       </div>
     </div>
   );
-};
-
-export default SkillTags;
+}

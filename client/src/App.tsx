@@ -1,13 +1,13 @@
 import { useScrollSpy } from './hooks/useScrollSpy';
 import { Navbar } from './components/layout/Navbar';
-import Home from './components/sections/home/index';
-import Experience from './components/sections/experience/index';
-import Projects from './components/sections/projects/index';
-import ChatAI from './components/sections/chatAI/index';
+import { Home } from './components/sections/home';
+import { Experience } from './components/sections/experience';
+import { Projects } from './components/sections/projects';
+import { ChatAI } from './components/sections/chatAI';
 
 const TABS = ['Home', 'Experience', 'Projects', 'ChatAI'] as const;
 
-function App() {
+export function App() {
   const { activeTab, scrollContainerRef, registerSection, scrollToSection } = useScrollSpy(TABS);
 
   return (
@@ -30,4 +30,3 @@ function App() {
     </div>
   );
 }
-export default App;

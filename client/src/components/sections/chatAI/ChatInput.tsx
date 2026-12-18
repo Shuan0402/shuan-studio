@@ -1,4 +1,5 @@
-import React from 'react';
+import { SendHorizontal } from 'lucide-react';
+import { MAX_MESSAGE_LENGTH } from '../../../api/chat';
 
 interface ChatInputProps {
   input: string;
@@ -7,7 +8,7 @@ interface ChatInputProps {
   isLoading: boolean;
 }
 
-const ChatInput: React.FC<ChatInputProps> = ({ input, setInput, onSend, isLoading }) => {
+export function ChatInput({ input, setInput, onSend, isLoading }: ChatInputProps) {
   return (
     <div className="p-4 md:p-10 bg-stone-50/30 border-t border-stone-100 flex-none">
       <div className="max-w-3xl mx-auto">
@@ -15,6 +16,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ input, setInput, onSend, isLoadin
           <input 
             type="text" 
             value={input}
+            maxLength={MAX_MESSAGE_LENGTH}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
               // Ignore Enter while an IME (e.g. Zhuyin/Pinyin) is composing;
@@ -30,12 +32,11 @@ const ChatInput: React.FC<ChatInputProps> = ({ input, setInput, onSend, isLoadin
           />
           <button 
             onClick={onSend}
+            aria-label="Send"
             disabled={isLoading || !input.trim()}
             className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 p-2 text-stone-300 hover:text-stone-800 disabled:opacity-30 transition-colors"
           >
-            <svg className="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-            </svg>
+            <SendHorizontal className="w-5 h-5 md:w-6 md:h-6" />
           </button>
         </div>
         
@@ -45,6 +46,4 @@ const ChatInput: React.FC<ChatInputProps> = ({ input, setInput, onSend, isLoadin
       </div>
     </div>
   );
-};
-
-export default ChatInput;
+}

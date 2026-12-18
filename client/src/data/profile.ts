@@ -1,6 +1,7 @@
 export const profileData = {
   name: "何穎宣",
   nameEn: "Ho Ying-Hsuan",
+  photo: "Shuan.jpg",
   title: "Software Engineer Intern Candidate",
   education: [
     { school: "國立台北科技大學", department: "電資學士班 資訊工程組", status: "大學畢業" },

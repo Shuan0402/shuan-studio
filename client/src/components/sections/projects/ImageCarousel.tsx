@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { assetUrl } from '../../../utils/assetUrl';
 
 interface ImageCarouselProps {
   images: string[];
@@ -7,7 +8,7 @@ interface ImageCarouselProps {
   onComplete: () => void;
 }
 
-const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, title, isActive, onComplete }) => {
+export function ImageCarousel({ images, title, isActive, onComplete }: ImageCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // Keep the latest onComplete without restarting the interval when it changes.
@@ -41,7 +42,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, title, isActive, 
       {images.map((img, index) => (
         <img
           key={index}
-          src={img.startsWith('http') ? img : `${import.meta.env.BASE_URL}${img.replace(/^\//, '')}`}
+          src={assetUrl(img)}
           alt={`${title} - ${index}`}
           className={`absolute transition-opacity duration-1000 ease-in-out max-w-full max-h-full object-contain ${
             index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
@@ -50,6 +51,4 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, title, isActive, 
       ))}
     </div>
   );
-};
-
-export default ImageCarousel;
+}

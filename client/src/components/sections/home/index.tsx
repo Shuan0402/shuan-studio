@@ -1,28 +1,25 @@
-import { forwardRef } from 'react';
 import { profileData } from '../../../data/profile';
-import ProfileCard from './ProfileCard';
-import ContactIcons from './ContactIcons';
-import SkillTags from './SkillTags';
+import type { SectionProps } from '../../../types/section';
+import { assetUrl } from '../../../utils/assetUrl';
+import { ProfileCard } from './ProfileCard';
+import { ContactIcons } from './ContactIcons';
+import { SkillTags } from './SkillTags';
 
-interface SectionProps {
-  id: string;
-}
-
-const Home = forwardRef<HTMLElement | null, SectionProps>((props, ref) => {
+export function Home({ id, ref }: SectionProps) {
   return (
-    <section 
-      id={props.id} 
-      ref={ref} 
+    <section
+      id={id}
+      ref={ref}
       className="min-h-full w-full flex items-center justify-center relative px-6 md:px-10 py-16 md:py-0"
     >
       <div className="flex flex-col md:flex-row items-center justify-between gap-10 lg:gap-20 w-full max-w-7xl">
-        
+
         {/* 左側：個人卡片 */}
         <div className="w-full md:w-auto flex justify-center">
-          <ProfileCard 
-            name={profileData.name} 
-            nameEn={profileData.nameEn} 
-            imagePath="Shuan.jpg" 
+          <ProfileCard
+            name={profileData.name}
+            nameEn={profileData.nameEn}
+            imagePath={assetUrl(profileData.photo)}
           />
         </div>
 
@@ -32,11 +29,11 @@ const Home = forwardRef<HTMLElement | null, SectionProps>((props, ref) => {
             <h2 className="text-stone-800 text-3xl md:text-5xl font-black tracking-tighter">
               About Me
             </h2>
-            
+
             <p className="text-blue-600 text-xl md:text-2xl font-extrabold tracking-tight leading-snug">
               {profileData.title}
             </p>
-            
+
             <div className="max-w-2xl mx-auto md:mx-0 text-stone-500 leading-relaxed font-medium text-base md:text-lg space-y-2">
               {profileData.education.map((edu, i) => (
                 <p key={i} className="flex flex-col sm:block">
@@ -58,7 +55,7 @@ const Home = forwardRef<HTMLElement | null, SectionProps>((props, ref) => {
           <div className="flex justify-center md:justify-start">
             <ContactIcons contact={profileData.contact} />
           </div>
-          
+
           {/* 技能標籤區 */}
           <div className="flex justify-center md:justify-start">
             <SkillTags skills={profileData.skills} />
@@ -67,7 +64,4 @@ const Home = forwardRef<HTMLElement | null, SectionProps>((props, ref) => {
       </div>
     </section>
   );
-});
-
-Home.displayName = 'Home';
-export default Home;
+}

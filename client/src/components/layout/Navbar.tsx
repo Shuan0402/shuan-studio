@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react'; // 建議安裝 lucide-react，或改用 SVG
+import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   tabs: readonly string[];
@@ -7,7 +7,7 @@ interface NavbarProps {
   onTabClick: (tab: string) => void;
 }
 
-export const Navbar = ({ tabs, activeTab, onTabClick }: NavbarProps) => {
+export function Navbar({ tabs, activeTab, onTabClick }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleTabClick = (tab: string) => {
@@ -42,6 +42,8 @@ export const Navbar = ({ tabs, activeTab, onTabClick }: NavbarProps) => {
         <button 
           className="md:hidden text-stone-600"
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -67,4 +69,4 @@ export const Navbar = ({ tabs, activeTab, onTabClick }: NavbarProps) => {
       </div>
     </nav>
   );
-};
+}
