@@ -1,21 +1,37 @@
-import { useState, useRef, useEffect } from 'react';
-import type { RefObject } from 'react';
+import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 
-export function useScrollSpy(tabs: string[]) {
+type SectionRefCallback = (el: HTMLElement | null) => void;
+
+export function useScrollSpy(tabs: readonly string[]) {
   const [activeTab, setActiveTab] = useState(tabs[0]);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  
-  const sectionRefs = tabs.reduce((acc, tab) => {
-    acc[tab] = useRef<HTMLElement>(null);
-    return acc;
-  }, {} as Record<string, RefObject<HTMLElement | null>>);
+  const sectionElementsRef = useRef<Record<string, HTMLElement | null>>({});
+
+  // One stable callback ref per tab, so section elements are registered
+  // without calling hooks in a loop and without changing identity each render.
+  const sectionRefCallbacks = useMemo(
+    () =>
+      Object.fromEntries(
+        tabs.map((tab) => [
+          tab,
+          (el: HTMLElement | null) => {
+            sectionElementsRef.current[tab] = el;
+          },
+        ]),
+      ) as Record<string, SectionRefCallback>,
+    [tabs],
+  );
+
+  const registerSection = useCallback(
+    (tab: string): SectionRefCallback => sectionRefCallbacks[tab],
+    [sectionRefCallbacks],
+  );
 
   const scrollToSection = (tab: string) => {
-    const target = sectionRefs[tab]?.current;
+    const target = sectionElementsRef.current[tab];
     const container = scrollContainerRef.current;
     if (target && container) {
-      const scrollTarget = target.offsetTop;
-      container.scrollTo({ top: scrollTarget, behavior: 'smooth' });
+      container.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
       setActiveTab(tab);
     }
   };
@@ -30,15 +46,16 @@ export function useScrollSpy(tabs: string[]) {
           if (entry.isIntersecting) setActiveTab(entry.target.id);
         });
       },
-      { root: container, rootMargin: '-150px 0px -70% 0px' }
+      { root: container, rootMargin: '-150px 0px -70% 0px' },
     );
 
-    Object.values(sectionRefs).forEach((ref) => {
-      if (ref.current) observer.observe(ref.current);
+    tabs.forEach((tab) => {
+      const el = sectionElementsRef.current[tab];
+      if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, [sectionRefs]);
+  }, [tabs]);
 
-  return { activeTab, scrollContainerRef, sectionRefs, scrollToSection };
+  return { activeTab, scrollContainerRef, registerSection, scrollToSection };
 }

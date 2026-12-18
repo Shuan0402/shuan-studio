@@ -10,7 +10,7 @@ interface ProjectMediaProps {
   setVolume: (v: number) => void;
   onVideoEnd: () => void;
   onVideoPlay: (playing: boolean) => void;
-  videoRef: React.RefObject<HTMLVideoElement | null>;
+  videoRef?: React.RefObject<HTMLVideoElement | null>;
   onTogglePlay: (e: React.MouseEvent) => void;
 }
 
@@ -27,7 +27,7 @@ const ProjectMedia: React.FC<ProjectMediaProps> = ({
 }) => {
   
   useEffect(() => {
-    if (isActive && videoRef.current) {
+    if (isActive && videoRef?.current) {
       videoRef.current.volume = volume;
     }
   }, [volume, isActive, videoRef]);

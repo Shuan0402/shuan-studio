@@ -46,10 +46,10 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages, isLoading }) => {
         {messages.map((msg, i) => (
           <div 
             key={i} 
-            className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} animate-in fade-in slide-in-from-bottom-2 duration-300`}
+            className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} animate-fade-in-up`}
           >
             <div className={`max-w-[85%] md:max-w-[80%] px-4 md:px-6 py-3 md:py-4 rounded-[20px] md:rounded-[24px] text-xs md:text-sm leading-relaxed shadow-sm 
-                break-words whitespace-pre-wrap 
+                break-words
                 ${
                     msg.role === 'user' 
                     ? 'bg-stone-800 text-white rounded-tr-none' 

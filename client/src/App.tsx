@@ -5,10 +5,10 @@ import Experience from './components/sections/experience/index';
 import Projects from './components/sections/projects/index';
 import ChatAI from './components/sections/chatAI/index';
 
-const TABS = ['Home', 'Experience', 'Projects', 'ChatAI'];
+const TABS = ['Home', 'Experience', 'Projects', 'ChatAI'] as const;
 
 function App() {
-  const { activeTab, scrollContainerRef, sectionRefs, scrollToSection } = useScrollSpy(TABS);
+  const { activeTab, scrollContainerRef, registerSection, scrollToSection } = useScrollSpy(TABS);
 
   return (
     // 修改處：手機版佔滿全螢幕 (p-0)，電腦版才顯示背景邊距 (md:p-4)
@@ -20,10 +20,10 @@ function App() {
         <Navbar tabs={TABS} activeTab={activeTab} onTabClick={scrollToSection} />
 
         <main ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden relative scroll-smooth">
-          <Home id="Home" ref={sectionRefs.Home} />
-          <Experience id="Experience" ref={sectionRefs.Experience} />
-          <Projects id="Projects" ref={sectionRefs.Projects} />
-          <ChatAI id="ChatAI" ref={sectionRefs.ChatAI} />
+          <Home id="Home" ref={registerSection('Home')} />
+          <Experience id="Experience" ref={registerSection('Experience')} />
+          <Projects id="Projects" ref={registerSection('Projects')} />
+          <ChatAI id="ChatAI" ref={registerSection('ChatAI')} />
         </main>
         
       </div>

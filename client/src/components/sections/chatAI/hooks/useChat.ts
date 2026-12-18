@@ -31,7 +31,7 @@ export const useChat = () => {
     try {
       const reply = await sendChatMessage(userMsg);
       setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
-    } catch (err) {
+    } catch {
       setMessages(prev => [...prev, { role: 'assistant', content: '抱歉，我現在遇到一點問題。' }]);
     } finally {
       setIsLoading(false);

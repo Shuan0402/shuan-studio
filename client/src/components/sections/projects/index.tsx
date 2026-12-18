@@ -11,7 +11,8 @@ interface SectionProps {
 }
 
 const Projects = forwardRef<HTMLElement, SectionProps>((props, ref) => {
-  const { state, actions } = useProjectCarousel(projectsData);
+  const { refs, state, actions } = useProjectCarousel(projectsData);
+  const { videoRef, projectContainerRef } = refs;
 
   const swipeHandlers = useSwipe({
     onSwipeLeft: actions.goToNext,
@@ -36,7 +37,7 @@ const Projects = forwardRef<HTMLElement, SectionProps>((props, ref) => {
 
       {/* 輪播主容器 */}
       <div 
-        ref={state.projectContainerRef}
+        ref={projectContainerRef}
         {...swipeHandlers}
         className="relative w-full max-w-7xl h-auto md:h-full rounded-[24px] md:rounded-[32px] overflow-hidden bg-white/70 backdrop-blur-sm border border-stone-200 shadow-sm"
       >
@@ -58,7 +59,7 @@ const Projects = forwardRef<HTMLElement, SectionProps>((props, ref) => {
                 setVolume={actions.setVolume}
                 onVideoEnd={actions.goToNext}
                 onVideoPlay={actions.setIsVideoPlaying}
-                videoRef={index === state.currentProjectIndex ? state.videoRef : { current: null }}
+                videoRef={index === state.currentProjectIndex ? videoRef : undefined}
                 onTogglePlay={actions.togglePlay}
               />
               

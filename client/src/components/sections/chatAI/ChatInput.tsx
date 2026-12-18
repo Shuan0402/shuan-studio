@@ -16,7 +16,12 @@ const ChatInput: React.FC<ChatInputProps> = ({ input, setInput, onSend, isLoadin
             type="text" 
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter') onSend(); }}
+            onKeyDown={(e) => {
+              // Ignore Enter while an IME (e.g. Zhuyin/Pinyin) is composing;
+              // keyCode 229 covers browsers that report isComposing=false on the confirming keystroke.
+              if (e.key !== 'Enter' || e.nativeEvent.isComposing || e.keyCode === 229) return;
+              onSend();
+            }}
             placeholder={isLoading ? "Shuan is thinking..." : "Ask me anything..."}
             className={`w-full bg-white border border-stone-200 rounded-xl md:rounded-2xl px-5 md:px-7 py-4 md:py-5 pr-14 md:pr-16 text-base md:text-sm text-stone-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-stone-200 transition-all font-medium ${
               isLoading ? 'cursor-wait opacity-50' : 'cursor-text'

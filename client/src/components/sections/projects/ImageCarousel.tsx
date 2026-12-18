@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 interface ImageCarouselProps {
   images: string[];
@@ -10,23 +10,31 @@ interface ImageCarouselProps {
 const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, title, isActive, onComplete }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  // Keep the latest onComplete without restarting the interval when it changes.
+  const onCompleteRef = useRef(onComplete);
   useEffect(() => {
-    if (!isActive || images.length <= 1) {
-      setCurrentIndex(0);
-      return;
-    }
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev === images.length - 1 ? -1 : prev + 1));
-    }, 2000);
-    return () => clearInterval(timer);
-  }, [images.length, isActive]);
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
-    if (currentIndex === -1) {
+    if (!isActive || images.length <= 1) return;
+
+    let index = 0;
+    const timer = setInterval(() => {
+      index += 1;
+      if (index >= images.length) {
+        // Shown every image once: rewind and hand control back to the parent.
+        index = 0;
+        onCompleteRef.current();
+      }
+      setCurrentIndex(index);
+    }, 2000);
+
+    return () => {
+      clearInterval(timer);
       setCurrentIndex(0);
-      onComplete();
-    }
-  }, [currentIndex, onComplete]);
+    };
+  }, [images.length, isActive]);
 
   return (
     <div className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-xl">

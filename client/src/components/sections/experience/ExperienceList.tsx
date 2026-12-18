@@ -19,7 +19,7 @@ const ExperienceCard: React.FC<{ item: ExperienceItem }> = ({ item }) => (
 
 const ExperienceList: React.FC<{ items: ExperienceItem[] }> = ({ items }) => (
   <div 
-    className="animate-fadeIn h-auto md:h-full overflow-y-visible md:overflow-y-auto md:pr-4 custom-scrollbar"
+    className="animate-fade-in h-auto md:h-full overflow-y-visible md:overflow-y-auto md:pr-4 custom-scrollbar"
     style={{
       maskImage: 'linear-gradient(to bottom, transparent, black 30px, black calc(100% - 30px), transparent)',
       WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 30px, black calc(100% - 30px), transparent)'

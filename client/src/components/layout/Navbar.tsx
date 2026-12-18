@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react'; // 建議安裝 lucide-react，或改用 SVG
 
 interface NavbarProps {
-  tabs: string[];
+  tabs: readonly string[];
   activeTab: string;
   onTabClick: (tab: string) => void;
 }

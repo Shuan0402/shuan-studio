@@ -27,11 +27,13 @@ export const useProjectCarousel = (projectsData: ProjectItem[]) => {
     };
 
     const timeoutId = setTimeout(playVideo, 150);
+    // Capture the element this effect run is about, so cleanup pauses that one.
+    const video = videoRef.current;
 
     return () => {
       clearTimeout(timeoutId);
-      if (videoRef.current) {
-        videoRef.current.pause();
+      if (video) {
+        video.pause();
         setIsVideoPlaying(false);
       }
     };
@@ -91,14 +93,18 @@ export const useProjectCarousel = (projectsData: ProjectItem[]) => {
   }, []);
 
   return {
+    // Refs are returned separately from render state so components can read
+    // `state` during render without touching ref objects.
+    refs: {
+      videoRef,
+      projectContainerRef
+    },
     state: {
       currentProjectIndex,
       isHovering,
       volume,
       isVideoPlaying,
       isIntersecting,
-      videoRef,
-      projectContainerRef,
       resetKey
     },
     actions: {
