@@ -18,6 +18,8 @@ export interface EducationEntry {
   school: string;
   department: string;
   status: string;
+  /** Years attended, e.g. '2021 - 2025'. */
+  period: string;
 }
 
 /** Profile text that is written separately for each language. */
@@ -31,6 +33,8 @@ export interface ProfileText {
   title: string;
   education: EducationEntry[];
   bio: string;
+  /** Spoken languages line, e.g. 'Mandarin (native), English (TOEIC 755)'. */
+  languages: string;
   skills: string[];
 }
 

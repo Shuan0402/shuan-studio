@@ -104,7 +104,7 @@ const projectsBase: ProjectBase[] = [
     type: 'video',
     image: ['videos/click-clack.mp4'],
     title: 'ClickClack',
-    technologies: ['React 18', 'Zustand', 'Tailwind CSS', 'Node.js/Python API', 'Vite', 'LLM'],
+    technologies: ['React 19', 'Zustand', 'Tailwind CSS', 'FastAPI', 'Vite', 'LLM (Groq)'],
     liveLink: 'https://shuan0402.github.io/click-clack/',
     githubLink: 'https://github.com/shuan0402/click-clack/',
   },
@@ -113,7 +113,7 @@ const projectsBase: ProjectBase[] = [
     type: 'image',
     image: ['images/article_reader.png'],
     title: 'ArticleReader',
-    technologies: ['Flutter', 'Python', 'Selenium', 'FastAPI', 'TTS'],
+    technologies: ['Flutter', 'Python', 'Selenium', 'Flask', 'TTS'],
     githubLink: 'https://github.com/Shuan0402/ArticleReader',
   },
   {

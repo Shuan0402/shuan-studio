@@ -43,7 +43,7 @@ export const projectsZhTW: Record<ProjectId, ProjectText> = {
   },
   'article-reader': {
     subtitle: '智慧朗讀助手 (WIP)',
-    description: '結合 Flutter 跨平台開發與 Python Selenium 自動化技術。系統能精準解析網頁文章段落、自動導航至下一章節，並透過後端 API 提供精確到段落的書籤恢復功能。',
+    description: '結合 Flutter 跨平台開發與 Python Selenium 自動化技術。系統能精準解析網頁文章段落、自動導航至下一章節，並提供精確到段落的書籤，下次可從中斷處繼續朗讀。',
     tags: ['跨平台應用', '自動化技術', '混合架構', '軟體工程', '獨立開發'],
   },
   'note-generator': {

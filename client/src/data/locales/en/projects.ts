@@ -43,7 +43,7 @@ export const projectsEn: Record<ProjectId, ProjectText> = {
   },
   'article-reader': {
     subtitle: 'Smart read-aloud assistant (WIP)',
-    description: 'Combines Flutter cross-platform development with Python Selenium automation. It parses the paragraphs of web articles, moves on to the next chapter automatically, and restores bookmarks down to the paragraph through a backend API.',
+    description: 'Combines Flutter cross-platform development with Python Selenium automation. It parses the paragraphs of web articles, moves on to the next chapter automatically, and saves bookmarks down to the paragraph so reading can resume where it stopped.',
     tags: ['Cross-platform', 'Automation', 'Hybrid Architecture', 'Software Engineering', 'Solo Project'],
   },
   'note-generator': {

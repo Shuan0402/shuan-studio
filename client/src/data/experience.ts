@@ -7,9 +7,9 @@ export type ExperienceCategoryId = 'work' | 'research' | 'awards' | 'activities'
 
 export type ExperienceItemId =
   // work
-  | 'nthu-se-ta' | 'cyber-girl-expo' | 'qnap-intern' | 'ntut-cnc' | 'hitcon-cycraft' | 'mingguang-tutor'
+  | 'nthu-spm-ta' | 'amat-intern' | 'nthu-se-ta' | 'cyber-girl-expo' | 'qnap-intern' | 'ntut-cnc' | 'hitcon-cycraft' | 'mingguang-tutor'
   // research
-  | 'nstc-research-assistant' | 'ieaaie-2025-paper' | 'nstc-undergrad-project' | 'ntut-capstone-award'
+  | 'nstc-code-lm-backdoor' | 'nstc-research-assistant' | 'ieaaie-2025-paper' | 'nstc-undergrad-project' | 'ntut-capstone-award'
   // awards
   | 'ais3-hackathon' | 'picoctf-2025' | 'hackfinity-2025' | 'cyber-girl-ctf' | 'cpe-2023'
   // activities
@@ -18,7 +18,8 @@ export type ExperienceItemId =
 /** Language-independent experience fields. Order here is display order. */
 interface ExperienceItemBase {
   id: ExperienceItemId;
-  period: string;
+  /** Omitted when the dates are not known yet; the card then shows no date. */
+  period?: string;
 }
 
 interface ExperienceGroupBase {
@@ -43,6 +44,8 @@ const experienceBase: ExperienceGroupBase[] = [
   {
     category: 'work',
     items: [
+      { id: 'nthu-spm-ta', period: '2026.09 - 2026.12' },
+      { id: 'amat-intern', period: '2026.07 - 2026.09' },
       { id: 'nthu-se-ta', period: '2026.02 - 2026.06' },
       { id: 'cyber-girl-expo', period: '2025.11' },
       { id: 'qnap-intern', period: '2025.01 - 2025.06' },
@@ -54,6 +57,7 @@ const experienceBase: ExperienceGroupBase[] = [
   {
     category: 'research',
     items: [
+      { id: 'nstc-code-lm-backdoor' },
       { id: 'nstc-research-assistant', period: '2025.09 - 2026.01' },
       { id: 'ieaaie-2025-paper', period: '2025' },
       { id: 'nstc-undergrad-project', period: '2025' },
@@ -66,7 +70,7 @@ const experienceBase: ExperienceGroupBase[] = [
       { id: 'ais3-hackathon', period: '2026' },
       { id: 'picoctf-2025', period: '2025' },
       { id: 'hackfinity-2025', period: '2025' },
-      { id: 'cyber-girl-ctf', period: '2025' },
+      { id: 'cyber-girl-ctf', period: '2023 - 2025' },
       { id: 'cpe-2023', period: '2023' },
     ],
   },

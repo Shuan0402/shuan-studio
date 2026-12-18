@@ -13,9 +13,11 @@ function ExperienceCard({ item }: ExperienceCardProps) {
         <h4 className="text-stone-800 font-black text-base md:text-lg group-hover:text-blue-600 transition-colors">
           {item.title}
         </h4>
-        <span className="text-stone-400 font-mono text-[10px] md:text-[11px] uppercase">
-          {item.period}
-        </span>
+        {item.period && (
+          <span className="text-stone-400 font-mono text-[10px] md:text-[11px] uppercase">
+            {item.period}
+          </span>
+        )}
       </div>
       <p className="text-stone-500 text-xs md:text-sm leading-relaxed font-medium">
         {item.desc}

@@ -43,7 +43,7 @@ export function Home({ id, ref }: SectionProps) {
               {profile.education.map((edu, i) => (
                 <p key={i} className="flex flex-col sm:block">
                   <span className="text-stone-400 text-xs md:text-sm uppercase tracking-widest block md:inline md:mr-2">
-                    {edu.status}
+                    {edu.status} · {edu.period}
                   </span>
                   <span className="text-stone-900 font-bold block md:inline">
                     {edu.school} {edu.department}
@@ -52,6 +52,9 @@ export function Home({ id, ref }: SectionProps) {
               ))}
               <p className="pt-2 text-stone-600">
                 {profile.bio}
+              </p>
+              <p className="text-stone-500 text-sm md:text-base">
+                {profile.languages}
               </p>
             </div>
           </div>
