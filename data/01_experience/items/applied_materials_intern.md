@@ -3,6 +3,7 @@
 - 時間：2026.07 - 2026.09
 - 公司：台灣應用材料公司（Applied Materials Taiwan）
 - 職稱：暑期實習生 / 演算法工程師（Summer Intern, Algorithm Engineer）
+- 部門：GIS（Global Information Services，全球資訊服務部門）
 - 類別：工作經驗
 - 實習作品：倉儲機器人驗證與分析工具，由 Shuan 獨立開發。
 
@@ -35,11 +36,11 @@
 - 工具已實際交付並由營運與管理人員使用，用於分析 SKU 熱度與機器人斷線熱點。
 
 ## Key facts / Keywords (English)
-- Summer Intern, Algorithm Engineer at Applied Materials Taiwan (台灣應用材料公司), Jul 2026 – Sep 2026.
+- Summer Intern, Algorithm Engineer at Applied Materials Taiwan (台灣應用材料公司), Global Information Services (GIS), Jul 2026 – Sep 2026.
 - Responsibilities: analyzed warehouse/storage system algorithms; analyzed the distribution of warehouse robot disconnections; wrote analysis code and visualization tools.
 - Independently built a warehouse robot verification and analysis tool (Streamlit app) that operations and management staff actually used.
 - SKU heat analysis: SKU ranking by order frequency or quantity, warehouse and rack heatmaps, current-stock vs actual-pick location views, filters, automatic data loading.
 - Robot disconnection analysis: log upload and cleaning, coordinate mapping, disconnection heatmap by count or duration (sum, median, mean, P90, max), robot model filter, location details, most-affected locations ranking.
 - Tech: Python 3.12+, Streamlit, Plotly, Pandas, PyArrow/Parquet, Selenium, Requests; automated, multithreaded data collection with retries; multi-tier cache with incremental updates.
 - Design: Clean Architecture, DDD, dependency injection, Strategy, Facade and Repository patterns; unittest suite run with pytest, external calls mocked; one-click launcher and developer documentation.
-- Keywords: Applied Materials, AMAT, internship, algorithm engineer, data analysis, data visualization, dashboard, Streamlit, warehouse automation, robotics, clean architecture, semiconductor industry.
+- Keywords: Applied Materials, AMAT, Global Information Services, GIS, internship, algorithm engineer, data analysis, data visualization, dashboard, Streamlit, warehouse automation, robotics, clean architecture, semiconductor industry.
