@@ -12,7 +12,7 @@ export const experienceEn: Record<ExperienceItemId, ExperienceText> = {
   'mingguang-tutor': { title: 'Math & Science Tutor, Meiko Gijuku (1-on-1 tutoring)', desc: 'Taught lessons and tracked student progress.' },
 
   // Research
-  'nstc-code-lm-backdoor': { title: 'NSTC Research Project: Natural Backdoors in Code Language Models', desc: 'Comment-triggered natural backdoors in code language models: root-cause analysis, threat assessment, and detection tool development.' },
+  'nstc-code-lm-backdoor': { period: '2026.11 - Present', title: 'Research Assistant, NSTC Project on Natural Backdoors in Code Language Models', desc: 'Comment-triggered natural backdoors in code language models: root-cause analysis, threat assessment, and detection tool development. Responsible for experiment design and proposal writing.' },
   'nstc-research-assistant': { title: 'Research Assistant, NSTC Research Project', desc: 'Applying software security in software engineering education.' },
   'ieaaie-2025-paper': { title: 'IEA/AIE 2025 Conference Paper', desc: 'RANsomCheck: A CNN-Transformer Model for Malware Detection Based on API Call Sequences.' },
   'nstc-undergrad-project': { title: 'NSTC Undergraduate Research Project', desc: 'Project No. 113-2813-C-027-054-E.' },

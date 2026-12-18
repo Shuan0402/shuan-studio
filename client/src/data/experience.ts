@@ -31,6 +31,8 @@ interface ExperienceGroupBase {
 export interface ExperienceText {
   title: string;
   desc: string;
+  /** Overrides the base period when it needs wording in this language, e.g. '2026.11 - Present'. */
+  period?: string;
 }
 
 export type ExperienceItem = ExperienceItemBase & ExperienceText;

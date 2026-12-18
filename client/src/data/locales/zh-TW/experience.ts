@@ -12,7 +12,7 @@ export const experienceZhTW: Record<ExperienceItemId, ExperienceText> = {
   'mingguang-tutor': { title: '明光義塾 一對一補習班 數理科輔導講師', desc: '教學與學員狀況追蹤。' },
 
   // 學術研究
-  'nstc-code-lm-backdoor': { title: '國科會計畫 程式碼語言模型自然後門研究', desc: '程式碼語言模型的註解觸發型自然後門：成因檢驗、威脅評估與偵測工具開發。' },
+  'nstc-code-lm-backdoor': { period: '2026.11 - 至今', title: '國科會計畫 研究助理 程式碼語言模型自然後門研究', desc: '程式碼語言模型的註解觸發型自然後門：成因檢驗、威脅評估與偵測工具開發；負責實驗設計與計畫撰寫。' },
   'nstc-research-assistant': { title: '國科會計畫 研究助理', desc: '軟體安全在軟體工程教育中之應用與實踐。' },
   'ieaaie-2025-paper': { title: 'IEA/AIE 2025 國際會議論文', desc: 'RANsomCheck: A CNN-Transformer Model for Malware Detection Based on API Call Sequences。' },
   'nstc-undergrad-project': { title: '國科會 大專生研究計畫', desc: '計畫編號：113-2813-C-027-054-E。' },
