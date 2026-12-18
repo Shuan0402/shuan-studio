@@ -1,16 +1,24 @@
-import axios from 'axios';
-
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
-const apiClient = axios.create({
-  baseURL: API_BASE_URL,
-  headers: { 'Content-Type': 'application/json' }
-});
+interface ChatResponse {
+  content: string;
+}
 
-export const sendChatMessage = async (message: string) => {
+export const sendChatMessage = async (message: string): Promise<string> => {
   try {
-    const response = await apiClient.post('/api/chat', { message });
-    return response.data.content;
+    const response = await fetch(`${API_BASE_URL}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message }),
+    });
+
+    // fetch only rejects on network errors, so check HTTP status explicitly (axios did this implicitly).
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = (await response.json()) as ChatResponse;
+    return data.content;
   } catch (error) {
     console.error('API Error:', error);
     throw new Error('無法連線至 AI 服務');

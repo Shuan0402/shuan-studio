@@ -1,73 +1,95 @@
-# React + TypeScript + Vite
+# shuan-studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio website of Ho Ying-Hsuan (何穎宣): a single-page site covering
+profile, experience, and projects, plus an AI chat that answers questions about
+my background using retrieval-augmented generation (RAG).
 
-Currently, two official plugins are available:
+**Live site:** https://shuan0402.github.io/shuan-studio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Home**: profile card, education, contact links, and skill tags
+- **Experience**: work, research, competitions, and activities, grouped by category
+- **Projects**: auto-playing carousel with image slideshows and demo videos (swipe on mobile)
+- **Chat AI**: ask questions about me; answers come from a Pinecone Assistant
+  grounded in the documents under [`data/`](data/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+| Part | Stack |
+| --- | --- |
+| Frontend (`client/`) | React 19, TypeScript, Vite 7, Tailwind CSS v4, react-markdown |
+| Backend (`server/`) | Python, FastAPI, Pinecone Assistant |
+| Hosting | GitHub Pages (frontend), Render (backend) |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+shuan-studio/
+├── client/                   # React frontend
+│   ├── public/               # Static assets (profile photo, project images and videos)
+│   └── src/
+│       ├── api/              # Backend API calls
+│       ├── components/
+│       │   ├── layout/       # Navbar
+│       │   └── sections/     # One folder per page section (home, experience, projects, chatAI)
+│       ├── data/             # Profile, experience, and project content shown on the site
+│       └── hooks/            # Shared React hooks
+├── server/                   # FastAPI backend for the chat
+│   ├── routes/               # API routes
+│   └── services/             # Pinecone Assistant integration
+└── data/                     # Knowledge-base documents used by the chat (RAG source)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Frontend
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Requires Node.js 20.19 or later.
+
+```bash
+cd client
+npm install
+npm run dev        # http://localhost:5173/shuan-studio/
 ```
+
+By default the frontend calls the backend at `http://127.0.0.1:8000`.
+Set `VITE_API_URL` to use a different backend (the production value is in `client/.env.production`).
+
+### Backend
+
+Requires Python 3 and a Pinecone API key with an assistant named `shuan`.
+
+```bash
+cd server
+python -m venv studio_venv
+studio_venv\Scripts\activate          # macOS/Linux: source studio_venv/bin/activate
+pip install -r requirements.txt
+```
+
+Create `server/.env`:
+
+```
+PINECONE_API_KEY=your-api-key
+```
+
+Then start the API:
+
+```bash
+python main.py     # http://127.0.0.1:8000
+```
+
+| Endpoint | Description |
+| --- | --- |
+| `GET /` | Health check |
+| `POST /api/chat` | Body `{ "message": "..." }`, returns `{ "content": "..." }` |
+
+## Scripts (in `client/`)
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build to `client/dist` |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview the production build |
+| `npm run deploy` | Build and publish `client/dist` to GitHub Pages |
