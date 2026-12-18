@@ -37,7 +37,7 @@ export function Experience({ id, ref }: SectionProps) {
           />
 
           <div className="flex-1 mt-6 md:mt-0 md:pl-12 relative min-h-0 overflow-visible md:overflow-hidden">
-            {activeGroup && <ExperienceList items={activeGroup.items} />}
+            {activeGroup && <ExperienceList items={activeGroup.items} category={activeGroup.category} />}
           </div>
         </div>
       </Card>

@@ -5,6 +5,7 @@ import { assetUrl } from '../../../utils/assetUrl';
 import { ProfileCard } from './ProfileCard';
 import { ContactIcons } from './ContactIcons';
 import { SkillTags } from './SkillTags';
+import { inspectTargetProps } from '../../inspect/inspectTarget';
 
 export function Home({ id, ref }: SectionProps) {
   const { t } = useTranslation();
@@ -19,7 +20,10 @@ export function Home({ id, ref }: SectionProps) {
       <div className="flex flex-col md:flex-row items-center justify-between gap-10 lg:gap-20 w-full max-w-7xl">
 
         {/* 左側：個人卡片 */}
-        <div className="w-full md:w-auto flex justify-center">
+        <div
+          className="w-full md:w-auto flex justify-center rounded-3xl"
+          {...inspectTargetProps({ kind: 'profile', title: `${profile.name} (${profile.altName})` })}
+        >
           <ProfileCard
             name={profile.name}
             altName={profile.altName}
@@ -35,13 +39,20 @@ export function Home({ id, ref }: SectionProps) {
               {t('home.aboutMe')}
             </h2>
 
-            <p className="text-blue-600 text-xl md:text-2xl font-extrabold tracking-tight leading-snug">
+            <p
+              className="text-blue-600 text-xl md:text-2xl font-extrabold tracking-tight leading-snug rounded-lg"
+              {...inspectTargetProps({ kind: 'profile', title: `${profile.name} (${profile.altName})`, detail: profile.title })}
+            >
               {profile.title}
             </p>
 
             <div className="max-w-2xl mx-auto md:mx-0 text-stone-500 leading-relaxed font-medium text-base md:text-lg space-y-2">
               {profile.education.map((edu, i) => (
-                <p key={i} className="flex flex-col sm:block">
+                <p
+                  key={i}
+                  className="flex flex-col sm:block rounded-lg"
+                  {...inspectTargetProps({ kind: 'education', title: `${edu.school} ${edu.department}`, detail: edu.period })}
+                >
                   <span className="text-stone-400 text-xs md:text-sm uppercase tracking-widest block md:inline md:mr-2">
                     {edu.status} · {edu.period}
                   </span>
@@ -50,7 +61,10 @@ export function Home({ id, ref }: SectionProps) {
                   </span>
                 </p>
               ))}
-              <p className="pt-2 text-stone-600">
+              <p
+                className="pt-2 text-stone-600 rounded-lg"
+                {...inspectTargetProps({ kind: 'profile', title: `${profile.name} (${profile.altName})`, detail: profile.title })}
+              >
                 {profile.bio}
               </p>
               <p className="text-stone-500 text-sm md:text-base">

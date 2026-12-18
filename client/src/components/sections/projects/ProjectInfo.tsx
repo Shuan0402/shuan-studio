@@ -3,6 +3,7 @@ import { ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { GithubIcon } from '../../ui/BrandIcons';
 import type { ProjectItem } from '../../../data/projects';
+import { inspectTargetProps } from '../../inspect/inspectTarget';
 
 interface ProjectInfoProps {
   project: ProjectItem;
@@ -60,7 +61,9 @@ export function ProjectInfo({ project }: ProjectInfoProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="w-full md:w-1/2 h-auto md:h-full p-6 md:p-12 flex flex-col overflow-y-visible md:overflow-y-auto bg-white/60 md:bg-white/40">
+    <div
+      {...inspectTargetProps({ kind: 'project', title: project.title, detail: project.subtitle })}
+      className="w-full md:w-1/2 h-auto md:h-full p-6 md:p-12 flex flex-col overflow-y-visible md:overflow-y-auto bg-white/60 md:bg-white/40">
 
       {/* 核心內容區 */}
       <div className="md:my-auto space-y-6 md:space-y-8">

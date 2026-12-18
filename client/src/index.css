@@ -48,6 +48,17 @@
   }
 }
 
+/* Inspect Mode (set on <html> by InspectMode): show a help cursor and a faint outline on every target */
+html[data-inspecting] [data-inspect],
+html[data-inspecting] [data-inspect] * {
+  cursor: help;
+}
+
+html[data-inspecting] [data-inspect] {
+  outline: 1px dashed color-mix(in oklab, var(--color-stone-400) 70%, transparent);
+  outline-offset: -2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .animate-fade-in-up {
