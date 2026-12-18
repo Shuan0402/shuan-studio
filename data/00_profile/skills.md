@@ -38,7 +38,7 @@
 - 傳統機器學習：XGBoost 與特徵工程（FB Scam Hunter）。
 - LLM 應用：Groq Llama 3.3 70B（ClickClack）、RAG 與 Pinecone Assistant（本個人網站的 AI 助理）、以 ChatGPT 輔助開發（SelfMap，Vibe Coding）。
 - 程式碼語言模型安全：碩士論文研究程式碼語言模型的自然後門。
-- 資料分析與視覺化：台灣應用材料公司實習期間撰寫分析程式與視覺化工具。
+- 資料分析與視覺化：台灣應用材料公司實習期間，以 Pandas、PyArrow（Parquet）、Streamlit 與 Plotly 獨立開發倉儲機器人驗證與分析工具。
 - 實驗追蹤：Weights & Biases。
 
 ### 資訊安全
@@ -53,6 +53,7 @@
 - 自動化測試：QNAP 自動化測試實習，使用 pytest、Selenium、Jenkins（另有 Airtest UI 自動化測試與 Jira 錯誤追蹤）。
 - TDD 與單元測試：Elecookie。
 - 物件導向設計：BoxBob。
+- 軟體架構：Clean Architecture、領域驅動設計（DDD）、依賴注入與策略／門面／倉儲模式（台灣應用材料公司實習作品）。
 - 軟體工程教學：清大軟體工程、軟體專案管理課程助教；國科會計畫「軟體安全在軟體工程教育中之應用與實踐」研究助理（教材設計）。
 - 版本控制與部署：Git、GitHub Pages、Render。
 
@@ -61,7 +62,9 @@
 - Languages: Python, C++, JavaScript/TypeScript, C#, Dart, SQL (PostgreSQL).
 - Frontend: React, TypeScript, Vite, Tailwind CSS, Zustand, Flutter, vanilla HTML/CSS/JS.
 - Backend: Flask, FastAPI, ASP.NET Core, PostgreSQL, Entity Framework Core, Firebase.
+- Data and visualization: Pandas, PyArrow/Parquet, Streamlit, Plotly (Applied Materials internship tool).
 - AI/ML: PyTorch, CNN-Transformer, BERT, Bi-LSTM, NLTK, XGBoost, feature engineering, LLMs (Groq Llama 3.3), RAG with Pinecone Assistant, code language model security (natural backdoors), data analysis and visualization, Weights & Biases.
 - Security: malware dynamic analysis (Cuckoo Sandbox, API call sequences), CTFs (picoCTF, where Shuan focused on Web and cryptography; Hackfinity; GiCS), Trivy vulnerability scanning, scam-ad detection, DID/VC and IPFS.
-- Testing and DevOps: pytest, Selenium, Jenkins, Airtest, Jira; TDD; OOP; Git; GitHub Pages; Render.
+- Software architecture: Clean Architecture, DDD, dependency injection, Strategy/Facade/Repository patterns.
+- Testing and DevOps: pytest, unittest, Selenium, Jenkins, Airtest, Jira; TDD; OOP; Git; GitHub Pages; Render.
 - Keywords: skills, tech stack, programming languages, frameworks, tools, expertise.
