@@ -29,7 +29,7 @@ class ChatResponse(BaseModel):
 async def chat_with_shuan(request: ChatRequest) -> ChatResponse:
     message = request.message.strip()
     if not message:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Message must not be blank")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail="Message must not be blank")
 
     try:
         # The Pinecone SDK is synchronous; run it in a worker thread so it doesn't block the event loop.

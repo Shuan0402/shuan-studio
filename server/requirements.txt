@@ -1,5 +1,36 @@
-fastapi
-uvicorn
-pydantic
-pinecone
-python-dotenv
+# Backend dependencies for Python 3.14, fully pinned (including indirect
+# dependencies) to the set tested together, so a deploy can't pick up new
+# major versions unnoticed. To upgrade: change versions here, test locally,
+# then redeploy.
+
+# --- Direct dependencies ---
+fastapi==0.135.1
+uvicorn==0.41.0
+pydantic==2.12.5
+python-dotenv==1.2.2
+# Pinned to 8.x: pinecone 9+ no longer installs the `pinecone_plugins.assistant`
+# package that services/pinecone_service.py imports.
+pinecone==8.1.0
+pinecone-plugin-assistant==3.0.2
+
+# --- Indirect dependencies ---
+annotated-doc==0.0.4
+annotated-types==0.7.0
+anyio==4.12.1
+certifi==2026.2.25
+charset-normalizer==3.4.5
+click==8.3.1
+colorama==0.4.6; sys_platform == "win32"
+h11==0.16.0
+idna==3.11
+orjson==3.11.7
+packaging==24.2
+pinecone-plugin-interface==0.0.7
+pydantic_core==2.41.5
+python-dateutil==2.9.0.post0
+requests==2.32.5
+six==1.17.0
+starlette==0.52.1
+typing-inspection==0.4.2
+typing_extensions==4.15.0
+urllib3==2.6.3

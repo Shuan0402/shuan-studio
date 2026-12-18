@@ -78,7 +78,9 @@ Set `VITE_API_URL` to use a different backend (the production value is in `clien
 
 ### Backend
 
-Requires Python 3 and a Pinecone API key with an assistant named `shuan`.
+Requires Python 3.14 and a Pinecone API key with an assistant named `shuan`.
+Dependencies in `requirements.txt` are fully pinned; `pinecone` must stay on 8.x
+(9+ removed the `pinecone_plugins.assistant` package the service imports).
 
 ```bash
 cd server
@@ -103,6 +105,19 @@ python main.py     # http://127.0.0.1:8000
 | --- | --- |
 | `GET /` | Health check |
 | `POST /api/chat` | Body `{ "message": "...", "locale": "zh-TW" \| "en" }` (`locale` optional, default `zh-TW`), returns `{ "content": "..." }` |
+
+Errors: `422` for an invalid request (blank or over 1000 characters, unknown `locale`),
+`502` when the AI service is unavailable or `PINECONE_API_KEY` is not set.
+
+#### Deploying on Render
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | `server` |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `uvicorn main:app --host 0.0.0.0 --port $PORT` (or `python main.py`, which reads `PORT`) |
+| Environment | `PINECONE_API_KEY`; optionally `PYTHON_VERSION=3.14.3` to pin the Python version |
+| Health Check Path | `/` |
 
 ## Scripts (in `client/`)
 
