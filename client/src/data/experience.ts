@@ -43,7 +43,7 @@ const experienceBase: ExperienceGroupBase[] = [
   {
     category: 'work',
     items: [
-      { id: 'nthu-se-ta', period: '2026.02 - now' },
+      { id: 'nthu-se-ta', period: '2026.02 - 2026.06' },
       { id: 'cyber-girl-expo', period: '2025.11' },
       { id: 'qnap-intern', period: '2025.01 - 2025.06' },
       { id: 'ntut-cnc', period: '2023.01 - 2025.01' },

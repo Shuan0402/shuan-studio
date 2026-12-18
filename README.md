@@ -106,6 +106,9 @@ python main.py     # http://127.0.0.1:8000
 | `GET /` | Health check |
 | `POST /api/chat` | Body `{ "message": "...", "locale": "zh-TW" \| "en" }` (`locale` optional, default `zh-TW`), returns `{ "content": "..." }` |
 
+The assistant's persona and rules (reply language, grounding, no phone number) are kept in
+[`docs/pinecone-assistant-instructions.md`](docs/pinecone-assistant-instructions.md) and pasted into the Pinecone console.
+
 Errors: `422` for an invalid request (blank or over 1000 characters, unknown `locale`),
 `502` when the AI service is unavailable or `PINECONE_API_KEY` is not set.
 

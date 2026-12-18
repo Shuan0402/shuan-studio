@@ -2,8 +2,8 @@ import type { ExperienceItemId, ExperienceText } from '../../experience';
 
 export const experienceEn: Record<ExperienceItemId, ExperienceText> = {
   // Work
-  'nthu-se-ta': { title: 'Teaching Assistant, Software Engineering, NTHU', desc: 'Guide undergraduate students through software engineering concepts.' },
-  'cyber-girl-expo': { title: 'Student Staff, Girls in Cybersecurity (資安女婕思), EdTech Expo', desc: 'Supported the cybersecurity exhibition booth.' },
+  'nthu-se-ta': { title: 'Teaching Assistant, Software Engineering, NTHU', desc: 'Guided undergraduate students through software engineering concepts.' },
+  'cyber-girl-expo': { title: 'Student Staff, GiCS (Girls in CyberSecurity), EdTech Expo', desc: 'Supported the cybersecurity exhibition booth.' },
   'qnap-intern': { title: 'Test Automation Intern, QNAP', desc: 'Developed automated test scripts.' },
   'ntut-cnc': { title: 'Computer Lab Assistant, NTUT Computer and Network Center', desc: 'Administrative work and equipment maintenance.' },
   'hitcon-cycraft': { title: 'Student Staff, CyCraft at HITCON', desc: 'Promoted cybersecurity through a board game.' },
@@ -19,7 +19,7 @@ export const experienceEn: Record<ExperienceItemId, ExperienceText> = {
   'ais3-hackathon': { title: 'AIS3 Hackathon Finalist', desc: 'FB Scam Hunter: real-time flagging of Facebook scam ads.' },
   'picoctf-2025': { title: 'picoCTF 2025', desc: 'Global rank: 9.24%.' },
   'hackfinity-2025': { title: 'Hackfinity Battle 2025', desc: 'Global rank: 10.96%.' },
-  'cyber-girl-ctf': { title: 'Award Winner, Girls in Cybersecurity (資安女婕思) CTF Challenge', desc: 'Award in a national cybersecurity attack-and-defense competition.' },
+  'cyber-girl-ctf': { title: 'Award Winner, GiCS (Girls in CyberSecurity) CTF Challenge', desc: 'Award in a national cybersecurity attack-and-defense competition.' },
   'cpe-2023': { title: 'CPE Collegiate Programming Examination (4 problems)', desc: 'PR 91 (Top 9.4%).' },
 
   // Activities
