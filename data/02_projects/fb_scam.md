@@ -1,4 +1,11 @@
-# 專案：FB_ScamHunter - 即時社群廣告防詐系統
+# 專案：FB Scam Hunter - 即時社群廣告防詐系統
+## 基本資訊 (Overview)
+- 專案名稱：FB Scam Hunter（repo 名稱 FB_ScamHunter_backend）
+- 類型：AIS3 Hackathon 參賽作品，入圍決賽；5 人團隊。
+- Shuan 的分工：擔任隊長，負責組織與帶領團隊；同時負責資料蒐集與處理、簡報製作，並擔任上台報告者。
+- 展示影片：https://www.youtube.com/watch?v=PMrFTh-90as
+- 原始碼（後端）：https://github.com/Shuan0402/FB_ScamHunter_backend
+
 ## 核心價值 (Core Value)
 本專案是在 AIS3 Hackathon 競賽中開發的即時防詐標記工具後端系統。
 - 目標使用者：Facebook 使用者，特別是容易受到「贊助」廣告誤導的社群族群。
@@ -35,3 +42,12 @@
 - 完整的前後端運作流程：前端擷取 DOM 結構中的廣告內容。後端進行風險詞與特徵分析。XGBoost 給出結果，前端即時在 FB 頁面上標記紅框與提醒標籤。
 - 支援手動查驗：提供 API 接口，允許使用者手動輸入可疑連結進行內文查驗。
 - 具備未來擴充性：後端架構支援接入圖像 OCR 強化，或進一步同步 GASA 與 Whoscall 等外部防詐資料庫。
+
+## Key facts / Keywords (English)
+- FB Scam Hunter (repo: FB_ScamHunter_backend): real-time Facebook scam-ad flagging tool; AIS3 Hackathon finalist; 5-person team.
+- Shuan's role: team leader (organized and led the team), data collection and processing, slides, and presenter.
+- Tech: Chrome Extension (Manifest V3) frontend; FastAPI backend; XGBoost classifier with NLP and feature engineering.
+- Data: 5,501 real scam ads provided by AIS3 Hackathon, plus legitimate ads scraped from the Meta Ad Library.
+- Results reported in this project: accuracy 0.92, precision 0.93.
+- Keywords: scam detection, fraud prevention, Facebook ads, machine learning, XGBoost, browser extension, cybersecurity, hackathon.
+- Demo: youtube.com/watch?v=PMrFTh-90as · Repo: github.com/Shuan0402/FB_ScamHunter_backend

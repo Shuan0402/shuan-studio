@@ -1,4 +1,12 @@
-# 專案：基於 API 呼叫序列之深度學習勒索病毒偵測系統
+# 專案：RANsomCheck - 基於 API 呼叫序列之深度學習勒索病毒偵測系統
+## 基本資訊 (Overview)
+- 專案名稱：RANsomCheck
+- 類型：國立臺北科技大學資工系專題，3 人團隊；同時為國科會大專生研究計畫（計畫編號 113-2813-C-027-054-E，指導教授孫勤昱）。
+- Shuan 的分工：負責資料蒐集與整理、模型訓練，以及應用工具的後端實作。
+- 成果：發表於 IEA/AIE 2025 國際會議（Springer，Shuan 為第三作者）；北科資工系專題競賽佳作。
+- 論文連結：https://link.springer.com/chapter/10.1007/978-981-96-8892-0_10
+- 原始碼（後端）：https://github.com/Shuan0402/RANsomCheck-Backend
+
 ## 核心價值 (Core Value)
 本專案開發了一種基於深度學習的動態分析模型，專門用於精準識別 Windows 平台上的勒索病毒。
 - 目標使用者：網路安全研究人員、企業系統管理員，以及需要評估可疑檔案安全性的開發者或一般使用者。 
@@ -37,4 +45,14 @@
 - 卓越的辨識效能：模型測試結果極其出色，達到 $Accuracy$ 0.9994、$F1 Score$ 0.9996，且召回率 (Recall) 達 1.0。
 - 全自動化分析流程：使用者只需於網頁介面上傳 PE 檔案，後端自動完成「沙盒模擬 → 數據預處理 → 模型預測 → 結果可視化」。
 - 多層次特徵處理：結合了兩層嵌入層與三層不同尺寸的卷積核，同時處理「直接轉換」與「四元組轉換」的數據，確保特徵捕捉無死角。 
-- 高安全性的測試機制：所有樣本均在乾淨且獨立的虛擬環境中執行，分析完畢後自動回復快照，防止惡意程式擴散並維持環境純淨。 
+- 高安全性的測試機制：所有樣本均在乾淨且獨立的虛擬環境中執行，分析完畢後自動回復快照，防止惡意程式擴散並維持環境純淨。
+
+## Key facts / Keywords (English)
+- RANsomCheck: deep learning ransomware detection platform based on API call sequences; NTUT CSIE capstone project by a 3-person team, also an NSTC Undergraduate Research Project (No. 113-2813-C-027-054-E, advisor Prof. 孫勤昱).
+- Paper: "RANsomCheck: A CNN-Transformer Model for Malware Detection Based on API Call Sequences", IEA/AIE 2025 (Springer); Shuan is the third author.
+- Shuan's role: data collection and preparation, model training, and the backend of the application tool.
+- Award: Honorable Mention, NTUT CSIE Capstone Project Competition (2025).
+- Tech: Cuckoo Sandbox (Windows 7 VM on Ubuntu), PyTorch, CNN + Transformer encoder, embeddings; React + TypeScript frontend; Flask backend.
+- Results reported in this project: accuracy 0.9994, F1 score 0.9996, recall 1.0.
+- Keywords: ransomware detection, malware analysis, dynamic analysis, API call sequences, deep learning, CNN-Transformer, cybersecurity, research.
+- Repo: github.com/Shuan0402/RANsomCheck-Backend
