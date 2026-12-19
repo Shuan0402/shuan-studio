@@ -31,6 +31,14 @@ def read_root():
     return {"status": "Shuan Studio API is running"}
 
 
+# For uptime monitors (UptimeRobot, cron-job.org) that ping to keep the free instance awake.
+# Deliberately touches nothing else (no Pinecone, no LLM, no database), so it is instant and costs nothing.
+# HEAD is accepted too: some monitors send HEAD by default.
+@app.api_route("/health", methods=["GET", "HEAD"])
+async def health():
+    return {"status": "ok"}
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[

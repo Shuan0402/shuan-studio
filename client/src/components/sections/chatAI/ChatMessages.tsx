@@ -18,10 +18,22 @@ function AssistantLabel() {
 export function ChatMessages({ messages, isLoading }: ChatMessagesProps) {
   const { t } = useTranslation();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const countRef = useRef(0);
+  // The "thinking" line only shows until the first piece of the reply arrives.
+  const isWaiting = isLoading && messages.at(-1)?.role !== 'assistant';
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
-  }, [messages, isLoading]);
+    const el = scrollRef.current;
+    const added = messages.length !== countRef.current;
+    countRef.current = messages.length;
+    if (!el) return;
+    if (added || isWaiting) {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    } else if (el.scrollHeight - el.scrollTop - el.clientHeight < 120) {
+      // A reply is growing: follow it, unless the visitor has scrolled up to read.
+      el.scrollTop = el.scrollHeight;
+    }
+  }, [messages, isWaiting]);
 
   if (messages.length === 0 && !isLoading) {
     return (
@@ -62,7 +74,7 @@ export function ChatMessages({ messages, isLoading }: ChatMessagesProps) {
           ),
         )}
 
-        {isLoading && (
+        {isWaiting && (
           <div className="animate-fade-in">
             <AssistantLabel />
             <p className="text-sm text-stone-400 animate-pulse">{t('chat.thinking')}</p>

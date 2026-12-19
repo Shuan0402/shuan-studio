@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { sendChatMessage } from '../../../../api/chat';
+import { streamChatMessage } from '../../../../api/chat';
 import { useLanguage } from '../../../../i18n/useLanguage';
 
 export interface Message {
@@ -25,6 +25,49 @@ export const useChat = () => {
   const busyRef = useRef(false);
   const queuedRef = useRef<string | null>(null);
 
+  /**
+   * Stream the reply to `question` into the conversation. The assistant message is added
+   * when the first piece arrives (until then the "thinking" indicator shows) and grows as
+   * more arrives, re-rendering at most once per frame.
+   */
+  const streamReply = useCallback(async (question: string) => {
+    let started = false;
+    let pending = '';
+    let frame = 0;
+
+    const flush = () => {
+      frame = 0;
+      if (!pending) return;
+      const text = pending;
+      pending = '';
+      if (!started) {
+        started = true;
+        setMessages(prev => [...prev, { role: 'assistant', content: text }]);
+      } else {
+        // While a reply streams, its message is always the last one.
+        setMessages(prev => {
+          const last = prev[prev.length - 1];
+          return [...prev.slice(0, -1), { ...last, content: last.content + text }];
+        });
+      }
+    };
+
+    try {
+      await streamChatMessage(question, language, (text) => {
+        pending += text;
+        frame ||= requestAnimationFrame(flush);
+      });
+      cancelAnimationFrame(frame);
+      flush();
+      if (!started) throw new Error('Empty reply');
+    } catch {
+      cancelAnimationFrame(frame);
+      flush();
+      // Keep whatever part of the reply arrived, and say that it broke off.
+      setMessages(prev => [...prev, { role: 'assistant', content: t('chat.error') }]);
+    }
+  }, [t, language]);
+
   const run = useCallback(async (first: string) => {
     busyRef.current = true;
     setIsLoading(true);
@@ -34,19 +77,14 @@ export const useChat = () => {
     while (next) {
       const question: string = next;
       setMessages(prev => [...prev, { role: 'user', content: question }]);
-      try {
-        const reply = await sendChatMessage(question, language);
-        setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
-      } catch {
-        setMessages(prev => [...prev, { role: 'assistant', content: t('chat.error') }]);
-      }
+      await streamReply(question);
       next = queuedRef.current;
       queuedRef.current = null;
     }
 
     busyRef.current = false;
     setIsLoading(false);
-  }, [t, language]);
+  }, [streamReply]);
 
   /**
    * Send a question. If a reply is still loading, the question is queued and sent right
